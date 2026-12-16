@@ -28,7 +28,6 @@ export function applyShotQuery(state, params) {
   const sceneRaw = Number(params.get('scene') || 1);
   const sceneIndex = Math.max(0, Math.min(SCENES.length - 1, (Number.isFinite(sceneRaw) ? Math.round(sceneRaw) : 1) - 1));
   const scene = SCENES[sceneIndex];
-  state.shotMode = true;
   state.frozen = true;
   state.uiTime = SHOT_TIME;
   state.phase = 'title';

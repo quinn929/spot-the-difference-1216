@@ -2,9 +2,15 @@ import {
   BUTTONS, FONT_SANS, FONT_SERIF, PALETTE, PANELS, ROOM_TILES, SCENE, SCENE_LABELS, SCENE_LEFT, SCENE_RIGHT, TIMING, VIEW, formatClock,
 } from './config.js';
 import {
-  brandWordmark, drawButton, drawFoundMarker, drawHintPulse, drawKeyCap, drawMissCross, drawStar, fillRoundRect, fillV, line, radialGlow, roundRectPath, strokeRoundRect, text, circle, ellipse, ring,
+  brandWordmark, drawButton, drawFoundMarker, drawHintPulse, drawMissCross, drawStar, fillRoundRect, fillV, line, radialGlow, roundRectPath, strokeRoundRect, text, circle, ellipse, ring,
 } from './paint.js';
 import { SCENES } from './scenes/index.js';
+
+const clearShadow = (ctx) => {
+  ctx.shadowColor = 'rgba(0,0,0,0)';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+};
 export class Renderer {
   constructor(ctx) {
     this.ctx = ctx;
@@ -50,9 +56,9 @@ export class Renderer {
   }
   drawHeader(ctx, state, scene, t) {
     brandWordmark(ctx, 30, 31, 27, PALETTE.gold);
-    text(ctx, 'THE WANDERING CABINET', 31, 51, { size: 12, weight: 700, color: PALETTE.inkMuted, tracking: 2.6 });
+    text(ctx, 'THE WANDERING CABINET', 31, 51, { size: 13, weight: 700, color: PALETTE.inkMuted, tracking: 2.6 });
     const roomLabel = `ROOM ${scene.roman} · ${scene.name.toUpperCase()}`;
-    text(ctx, roomLabel, 31, 73, { size: 16, weight: 800, color: PALETTE.ink, tracking: 0.8 });
+    text(ctx, roomLabel, 31, 73, { size: 18, weight: 800, color: PALETTE.ink, tracking: 0.8 });
     const px = 344;
     const py = 10;
     const pw = 492;
@@ -62,9 +68,7 @@ export class Renderer {
     ctx.shadowBlur = 19;
     ctx.shadowOffsetY = 5;
     fillRoundRect(ctx, px, py, pw, ph, 34, 'rgba(9, 14, 26, 0.92)');
-    ctx.shadowColor = 'rgba(0,0,0,0)';
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
+    clearShadow(ctx);
     const innerGrad = ctx.createLinearGradient(0, py, 0, py + ph);
     innerGrad.addColorStop(0, 'rgba(34, 46, 72, 0.65)');
     innerGrad.addColorStop(1, 'rgba(12, 18, 32, 0.2)');
@@ -75,21 +79,21 @@ export class Renderer {
     const remaining = scene.differences.length - state.found.length;
     const found = state.found.length;
     ctx.save();
-    ctx.font = `800 50px ${FONT_SANS}`;
+    ctx.font = `800 54px ${FONT_SANS}`;
     const numW = ctx.measureText(String(remaining)).width;
-    ctx.font = `800 24px ${FONT_SANS}`;
+    ctx.font = `800 26px ${FONT_SANS}`;
     const leftW = ctx.measureText('LEFT').width;
     const groupW = numW + 12 + leftW;
-    const gx = px + 22 + (228 - groupW) / 2;
-    text(ctx, String(remaining), gx, py + 37, {
-      size: 50,
+    const gx = px + 18 + (234 - groupW) / 2;
+    text(ctx, String(remaining), gx, py + 35, {
+      size: 54,
       weight: 800,
       color: remaining === 0 ? PALETTE.success : PALETTE.gold,
       align: 'left',
       baseline: 'middle',
     });
     text(ctx, 'LEFT', gx + numW + 12, py + 43, {
-      size: 24,
+      size: 26,
       weight: 800,
       color: PALETTE.ink,
       align: 'left',
@@ -102,23 +106,23 @@ export class Renderer {
     text(ctx, 'FOUND', fx, py + 26, { size: 13, weight: 700, color: PALETTE.inkMuted, tracking: 2 });
     text(ctx, `${found} / ${scene.differences.length}`, fx, py + 47, { size: 22, weight: 800, color: PALETTE.ink });
     const total = scene.differences.length;
-    const pipStart = fx + 82;
-    const spacing = total > 1 ? Math.min(15, 104 / (total - 1)) : 0;
+    const pipStart = fx + 86;
+    const spacing = total > 1 ? Math.min(16, 102 / (total - 1)) : 0;
     for (let i = 0; i < total; i += 1) {
       const cx = pipStart + i * spacing;
       const cy = py + 37;
       if (i < found) {
-        radialGlow(ctx, cx, cy, 12, 'rgba(255, 209, 102, 0.35)');
+        radialGlow(ctx, cx, cy, 13, 'rgba(255, 209, 102, 0.4)');
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(Math.PI / 4);
-        fillRoundRect(ctx, -4.4, -4.4, 8.8, 8.8, 1.6, PALETTE.gold);
+        fillRoundRect(ctx, -5, -5, 10, 10, 1.8, PALETTE.gold);
         ctx.restore();
       } else {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(Math.PI / 4);
-        strokeRoundRect(ctx, -4.2, -4.2, 8.4, 8.4, 1.6, 'rgba(255, 255, 255, 0.28)', 1.4);
+        strokeRoundRect(ctx, -4.7, -4.7, 9.4, 9.4, 1.8, 'rgba(255, 255, 255, 0.34)', 1.5);
         ctx.restore();
       }
     }
@@ -188,9 +192,7 @@ export class Renderer {
     bodyGrad.addColorStop(0.18, '#141d30');
     bodyGrad.addColorStop(1, '#0c1322');
     fillRoundRect(ctx2, px, py, pw, ph, 20, bodyGrad);
-    ctx2.shadowColor = 'rgba(0,0,0,0)';
-    ctx2.shadowBlur = 0;
-    ctx2.shadowOffsetY = 0;
+    clearShadow(ctx2);
     strokeRoundRect(ctx2, px + 0.75, py + 0.75, pw - 1.5, ph - 1.5, 20, side === 'A' ? 'rgba(255, 209, 102, 0.42)' : 'rgba(139, 233, 253, 0.34)', 1.6);
     strokeRoundRect(ctx2, px + 5, py + 5, pw - 10, ph - 10, 16, 'rgba(255, 255, 255, 0.05)', 1);
     for (const [sx, sy] of [[px + 13, py + 13], [px + pw - 13, py + 13], [px + 13, py + ph - 13], [px + pw - 13, py + ph - 13]]) {
@@ -227,7 +229,7 @@ export class Renderer {
       if (state.found.includes(diff.id)) {
         const at = state.foundAt[diff.id] ?? -10;
         const age = t - at;
-        const markerR = Math.min(Math.max(diff.r, 26), 30);
+        const markerR = Math.min(Math.max(diff.r + 2, 30), 44);
         drawFoundMarker(ctx2, diff.x, diff.y, markerR, age >= 0 ? age / 0.75 : 2);
       }
     }
@@ -294,8 +296,7 @@ export class Renderer {
       g.addColorStop(0, current ? '#26334f' : isHover ? '#1e2940' : '#161f32');
       g.addColorStop(1, current ? '#172034' : '#0e1524');
       fillRoundRect(ctx, tile.x, tile.y, tile.w, tile.h, 12, g);
-      ctx.shadowColor = 'rgba(0,0,0,0)';
-      ctx.shadowBlur = 0;
+      clearShadow(ctx);
       strokeRoundRect(ctx, tile.x + 0.5, tile.y + 0.5, tile.w - 1, tile.h - 1, 12, current ? PALETTE.gold : isHover ? 'rgba(255, 209, 102, 0.55)' : 'rgba(255, 255, 255, 0.13)', current ? 2 : 1.2);
       text(ctx, room.roman, tile.x + tile.w / 2, tile.y + 22, {
         size: 22,
@@ -315,7 +316,7 @@ export class Renderer {
       }
       ctx.restore();
     });
-    text(ctx, 'CLICK THE ODDITIES', 30, 696, { size: 12, weight: 700, color: PALETTE.inkDim, tracking: 1.6 });
+    text(ctx, 'CLICK ANY DIFFERENCE IN EITHER PICTURE', 30, 696, { size: 13, weight: 700, color: PALETTE.inkMuted, tracking: 1.2 });
     text(ctx, 'ESC PAUSE  ·  1–6 ROOMS', 1250, 696, { size: 12, weight: 700, color: PALETTE.inkDim, tracking: 1.6, align: 'right' });
   }
   drawOverlayScrim(ctx, alpha = 0.55) {
@@ -331,9 +332,7 @@ export class Renderer {
     g.addColorStop(0.5, 'rgba(15, 23, 40, 0.97)');
     g.addColorStop(1, 'rgba(10, 16, 30, 0.97)');
     fillRoundRect(ctx, x, y, w, h, 24, g);
-    ctx.shadowColor = 'rgba(0,0,0,0)';
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
+    clearShadow(ctx);
     strokeRoundRect(ctx, x + 1, y + 1, w - 2, h - 2, 23, 'rgba(255, 209, 102, 0.65)', 2);
     strokeRoundRect(ctx, x + 8, y + 8, w - 16, h - 16, 18, 'rgba(255, 255, 255, 0.08)', 1);
     ctx.restore();

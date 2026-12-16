@@ -37,7 +37,6 @@ export function attachInput(canvas, state, audio) {
   };
   const togglePause = () => {
     if (state.phase === 'hunt') {
-      state.resumePhase = 'hunt';
       state.phase = 'paused';
     } else if (state.phase === 'paused') {
       state.phase = 'hunt';
@@ -207,7 +206,6 @@ export function attachInput(canvas, state, audio) {
   });
   window.addEventListener('blur', () => {
     if (state.phase === 'hunt') {
-      state.resumePhase = 'hunt';
       state.phase = 'paused';
     }
   });

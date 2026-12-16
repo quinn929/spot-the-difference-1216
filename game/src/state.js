@@ -3,7 +3,6 @@ import { SCENES } from './scenes/index.js';
 export function createGameState(seed = 1) {
   return {
     phase: 'title',
-    resumePhase: 'hunt',
     roomIndex: 0,
     found: [],
     foundAt: {},
@@ -21,7 +20,6 @@ export function createGameState(seed = 1) {
     totalStars: 0,
     pointer: { x: -1, y: -1, inside: false },
     hoverButton: null,
-    shotMode: false,
     muted: false,
   };
 }

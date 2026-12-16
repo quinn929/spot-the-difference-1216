@@ -158,27 +158,48 @@ export function vignette(ctx, w, h, strength = 0.35) {
 }
 export function drawFoundMarker(ctx, x, y, r, pulse = 1) {
   ctx.save();
-  const halo = ctx.createRadialGradient(x, y, r * 0.3, x, y, r * 1.18);
-  halo.addColorStop(0, 'rgba(255, 209, 102, 0.05)');
-  halo.addColorStop(0.78, 'rgba(255, 209, 102, 0.18)');
+  const halo = ctx.createRadialGradient(x, y, r * 0.3, x, y, r * 1.22);
+  halo.addColorStop(0, 'rgba(255, 209, 102, 0.06)');
+  halo.addColorStop(0.78, 'rgba(255, 209, 102, 0.24)');
   halo.addColorStop(1, 'rgba(255, 209, 102, 0)');
   ctx.fillStyle = halo;
   ctx.beginPath();
-  ctx.arc(x, y, r * 1.18, 0, Math.PI * 2);
+  ctx.arc(x, y, r * 1.22, 0, Math.PI * 2);
   ctx.fill();
-  ring(ctx, x, y, r, 7, 'rgba(6, 10, 20, 0.55)');
-  ring(ctx, x, y, r, 4, PALETTE.gold);
-  ring(ctx, x, y, r + 2.2, 1.2, 'rgba(255, 255, 255, 0.55)');
-  ring(ctx, x, y, r - 7, 1.2, 'rgba(255, 233, 176, 0.45)');
+  ring(ctx, x, y, r, 9, 'rgba(4, 8, 16, 0.7)');
+  ctx.save();
+  ctx.shadowColor = 'rgba(255, 190, 70, 0.85)';
+  ctx.shadowBlur = 9;
+  ring(ctx, x, y, r, 5.2, PALETTE.gold);
+  ctx.restore();
+  ring(ctx, x, y, r + 2.6, 1.6, 'rgba(255, 255, 255, 0.72)');
+  ring(ctx, x, y, r - 7.6, 1.5, 'rgba(255, 233, 176, 0.58)');
+  for (let i = 0; i < 4; i += 1) {
+    const a = (i * Math.PI) / 2;
+    const sx = x + Math.cos(a) * r;
+    const sy = y + Math.sin(a) * r;
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(a);
+    ctx.fillStyle = '#fff6d8';
+    ctx.beginPath();
+    ctx.moveTo(0, -4);
+    ctx.lineTo(2.6, 0);
+    ctx.lineTo(0, 4);
+    ctx.lineTo(-2.6, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
   if (pulse < 0.75) {
     const k = pulse / 0.75;
-    ring(ctx, x, y, r + 6 + k * 22, 3.2 * (1 - k) + 0.5, `rgba(255, 224, 150, ${0.85 * (1 - k)})`);
+    ring(ctx, x, y, r + 6 + k * 24, 4 * (1 - k) + 0.6, `rgba(255, 224, 150, ${0.9 * (1 - k)})`);
   }
   const bx = x + r * 0.72;
   const by = y - r * 0.72;
-  circle(ctx, bx, by, 11.5, 'rgba(6, 10, 20, 0.6)');
-  circle(ctx, bx, by, 10, '#101827', PALETTE.gold, 2);
-  drawCheck(ctx, bx, by + 0.5, 10, '#ffe9b0', 2.4);
+  circle(ctx, bx, by, 12.5, 'rgba(6, 10, 20, 0.68)');
+  circle(ctx, bx, by, 11, '#101827', PALETTE.gold, 2.3);
+  drawCheck(ctx, bx, by + 0.5, 11, '#ffe9b0', 2.8);
   ctx.restore();
 }
 export function drawHintPulse(ctx, x, y, r, phase) {
